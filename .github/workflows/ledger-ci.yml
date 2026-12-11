@@ -1,0 +1,18 @@
+name: Dummy CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ledger-ci-gate:
+    name: ledger-ci-gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm the required check is available
+        run: echo "Dummy CI check passed; the real pipeline will replace this workflow."
