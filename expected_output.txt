@@ -1,0 +1,8 @@
+PAYMENT LEDGER SUMMARY
+High-value limit: 950
+Total transactions: 5
+APPROVED: 3
+DECLINED: 1
+FLAGGED: 1
+High-value transactions: 1
+TX005,WIRE,APPROVED,1100,HIGH

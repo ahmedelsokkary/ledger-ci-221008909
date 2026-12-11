@@ -1,10 +1,12 @@
-name: Dummy CI
+name: Ledger CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -14,5 +16,17 @@ jobs:
     name: ledger-ci-gate
     runs-on: ubuntu-latest
     steps:
-      - name: Confirm the required check is available
-        run: echo "Dummy CI check passed; the real pipeline will replace this workflow."
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run the five-phase ledger checks
+        run: bash scripts/check_ledger.sh
+
+      - name: Upload Markdown report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: payment-ledger-report
+          path: REPORT.md
+          if-no-files-found: warn
+          retention-days: 7
